@@ -67,7 +67,7 @@ def conversar(request):
             mensagem = "A consulta foi recusada pela API. Verifique as chaves e permissões no arquivo .env."
         elif any(x in detalhe for x in ("404", "model not found", "not_found")):
             mensagem = "O modelo Gemini configurado pode não estar disponível. Confira GEMINI_MODEL."
-        elif any(x in detalhe for x in ("timeout", "timed out", "connection")):
+        elif any(x in detalhe for x in ("timeout", "timed out", "connection", "504", "deadline_exceeded")):
             mensagem = "A consulta demorou demais ou houve falha de conexão. Tente novamente."
         else:
             mensagem = "Falha na consulta externa. Confira o traceback no terminal do Django (não publique suas chaves)."
