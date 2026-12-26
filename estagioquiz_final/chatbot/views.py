@@ -69,6 +69,8 @@ def conversar(request):
             mensagem = "O modelo Gemini configurado pode não estar disponível. Confira GEMINI_MODEL."
         elif any(x in detalhe for x in ("timeout", "timed out", "connection", "504", "deadline_exceeded")):
             mensagem = "A consulta demorou demais ou houve falha de conexão. Tente novamente."
+        elif any(x in detalhe for x in ("503", "unavailable", "high demand", "overloaded")):
+            mensagem = "O modelo Gemini está sobrecarregado no momento. Tente novamente em alguns instantes."
         else:
             mensagem = "Falha na consulta externa. Confira o traceback no terminal do Django (não publique suas chaves)."
         return JsonResponse({"erro": mensagem}, status=503)
